@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	body {
+		font-family: 'Plus Jakarta Sans', sans-serif;
+		background-color: #0a0a0d;
+		color: #ffffff;
+		overflow-x: hidden;
+	}
+
+	h1, h2, h3, h4, h5, h6 {
+		font-family: 'Outfit', sans-serif;
+	}
+}
+
+.hero-bg {
+	background-image: linear-gradient(to bottom, rgba(10, 10, 13, 0.7), rgba(10, 10, 13, 0.95)), url("/hero.png");
+	background-size: cover;
+	background-position: center;
+}
+
+.glass-card {
+	background: rgba(20, 20, 28, 0.6);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-nav {
+	background: rgba(10, 10, 13, 0.75);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.shimmer {
+	animation: shimmer 2s infinite linear;
+	background: linear-gradient(to right, #161620 4%, #252535 25%, #161620 36%);
+	background-size: 1000px 100%;
+}
+
+@keyframes shimmer {
+	0% {
+		background-position: -1000px 0;
+	}
+	100% {
+		background-position: 1000px 0;
+	}
+}
+
+.error-page--content::before {
+	background: radial-gradient(
+		ellipse at center,
+		rgba(229, 9, 20, 0.25) 0,
+		rgba(10, 10, 13, 0.6) 45%,
+		rgba(10, 10, 13, 0.9) 70%,
+		transparent 100%
+	);
+	bottom: -10vw;
+	content: "";
+	left: 10vw;
+	position: absolute;
+	right: 10vw;
+	top: -10vw;
+	z-index: -1;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+	background: rgba(255, 255, 255, 0.15);
+	border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: rgba(229, 9, 20, 0.8);
+}
+
+::-webkit-scrollbar-track {
+	background: #0a0a0d;
+}
